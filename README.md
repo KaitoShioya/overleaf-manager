@@ -1,59 +1,62 @@
 # Overleaf Manager
 
-Overleaf の論文を Codex と共同で執筆するためのツールです。原稿は論文ごとに Git で管理し、著者が確認した変更を Overleaf に反映します。
+## 概要
 
-**Codex に編集を依頼 → 著者が差分を確認 → Codex に反映を依頼**
+AI Agent と一緒に Overleaf の論文を執筆するためのツールです。論文ごとに Git で変更履歴を残し、著者が確認した版を共同編集者と共有します。
 
-## 初回セットアップ
+**AI Agent が編集 → 著者が確認 → AI Agent が Overleaf に反映**
 
-Windows で Node.js 22 以上（npm 同梱）、Git、[APM](https://microsoft.github.io/apm/) を用意し、Git のユーザー名とメールアドレスを設定します。このフォルダを PowerShell で開き、次の順に実行します。
+## 構成
+
+管理用 Git に含まれる主なファイルです。論文の原稿とバックアップは別に管理します。
+
+```text
+overleaf-manager/
+├── .apm/
+│   ├── instructions/
+│   │   └── workspace.instructions.md   # 共通ルールの原本
+│   └── skills/
+│       └── overleaf/
+│           └── SKILL.md                # 執筆・同期手順の原本
+├── .agents/
+│   └── skills/
+│       └── overleaf/                   # Gemini CLI などが使うスキル
+├── .claude/
+│   └── skills/
+│       └── overleaf/                   # Claude Code 用スキル
+├── AGENTS.md                           # AI Agent 共通の指示
+├── CLAUDE.md                           # Claude Code 用の指示
+├── GEMINI.md                           # Gemini CLI 用の指示
+├── apm.yml                             # 環境構築とログイン
+├── ol.mjs                              # Overleaf 操作
+└── repository.mjs                      # Git 管理と同期
+```
+
+## 環境構築
+
+Windows に AI Agent（Claude Code、Gemini CLI など）、Node.js 22 以上、npm、Git、[APM](https://microsoft.github.io/apm/) を用意します。Git にユーザー名とメールアドレスを設定し、PowerShell でこのフォルダを開いて実行します。
 
 ```powershell
 apm run setup
 apm run login
 ```
 
-`setup` で [olcli](https://github.com/aloth/olcli) と Codex 用スキルを導入します。`login` で開いたブラウザから Overleaf にログインしてください。
+`setup` で [olcli](https://github.com/aloth/olcli) と各 AI Agent 用の設定・スキルを導入します。`login` で開いたブラウザから Overleaf にログインしてください。
 
-## 執筆を依頼する
+## 利用方法
 
-このフォルダを Codex で開き、`[URL]` を Overleaf のプロジェクト URL に置き換えて依頼します。
+このフォルダを AI Agent で開き、`[URL]` を Overleaf のプロジェクト URL に置き換えて依頼します。
 
-> `$overleaf` で [URL] の最新版を取り込み、序論の最後の段落を推敲して。数値と引用は変えず、ローカルにコミットして、変更前後とコミット ID を見せて。Overleaf への反映はまだ保留して。
+> overleaf スキルで [URL] の最新版を取り込み、序論の最後の段落を推敲して。数値と引用は維持して、手元の Git にコミットし、共有予定の差分とコミット ID を見せて。Overleaf への反映は保留して。
 
-## 著者が確認して反映する
+## 人によるチェック方法
 
-- [ ] **差分**　共有予定の変更はすべて意図したものか。対象外の編集や削除がないか。
-- [ ] **数値と結論**　本文・図表の値が解析結果と一致し、結論が結果から言える範囲に収まっているか。
+- [ ] **差分**　依頼した箇所以外の編集や意図しない削除がないか。
+- [ ] **数値と結論**　本文・図表の値が解析結果と一致し、結論を裏付けているか。
 - [ ] **引用**　引用した原著が本文の主張を裏付けているか。
 
-修正があれば Codex に差し戻し、確認が済んだら次のように依頼します。
+修正があれば再度依頼し、差分を確認します。共有してよい版が決まったら、そのコミット ID を指定します。
 
 > 確認したコミット [ID] から変更がないことを確かめて、バックアップ後に Overleaf へ反映して。
 
-最後に Overleaf で再コンパイルし、PDF の図表、改ページ、引用・参照の抜けを確認します。
-
-## リポジトリ構成
-
-管理用 Git に含まれる主なファイルです。原稿とバックアップは別に保管します。
-
-```text
-overleaf-manager/
-├── .apm/
-│   ├── instructions/
-│   │   └── workspace.instructions.md   # Codex のルールの原本
-│   └── skills/
-│       └── overleaf/
-│           └── SKILL.md                # 執筆・同期手順の原本
-├── .agents/
-│   └── skills/
-│       └── overleaf/
-│           └── SKILL.md                # APM が展開したスキル
-├── AGENTS.md                           # APM が生成したルール
-├── apm.yml                             # セットアップとログイン
-├── package.json                        # Node.js の依存関係
-├── ol.mjs                              # Overleaf 操作
-├── repository.mjs                      # Git 管理と同期
-└── test/
-    └── sync.test.mjs                   # 同期・復元テスト
-```
+反映後は Overleaf で再コンパイルし、PDF の図表、改ページ、引用・参照の抜けを確認します。

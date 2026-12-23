@@ -1,8 +1,10 @@
 name: overleaf-manager
 version: 1.0.0
-description: Project instructions and Git-backed Overleaf workflows for Codex
+description: Project instructions and Git-backed Overleaf workflows for AI agents
 targets:
   - codex
+  - claude
+  - gemini
 includes: auto
 scripts:
   login: npm.cmd run ol -- auth --browser

@@ -1,9 +1,38 @@
 lockfile_version: '4'
 apm_version: 0.40.2
 manifest_targets:
+- claude
 - codex
+- gemini
 dependencies: []
 deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/skills/overleaf
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/overleaf/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:6e4b613ab5e69e11d015591ae24eb8c4358df1afc32645f1eb9db251951c9780
+- kind: project-relative
+  target: claude
+  value: .claude/skills/overleaf/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:d000d6f6e90043b1062c91467417e6264884a0ddfd559d986c1a8e717fcba058
 - kind: project-relative
   target: codex
   value: .agents/skills/overleaf
@@ -35,6 +64,11 @@ local_deployed_files:
 - .agents/skills/overleaf
 - .agents/skills/overleaf/LICENSE
 - .agents/skills/overleaf/SKILL.md
+- .claude/skills/overleaf
+- .claude/skills/overleaf/LICENSE
+- .claude/skills/overleaf/SKILL.md
 local_deployed_file_hashes:
   .agents/skills/overleaf/LICENSE: sha256:6e4b613ab5e69e11d015591ae24eb8c4358df1afc32645f1eb9db251951c9780
   .agents/skills/overleaf/SKILL.md: sha256:d000d6f6e90043b1062c91467417e6264884a0ddfd559d986c1a8e717fcba058
+  .claude/skills/overleaf/LICENSE: sha256:6e4b613ab5e69e11d015591ae24eb8c4358df1afc32645f1eb9db251951c9780
+  .claude/skills/overleaf/SKILL.md: sha256:d000d6f6e90043b1062c91467417e6264884a0ddfd559d986c1a8e717fcba058
