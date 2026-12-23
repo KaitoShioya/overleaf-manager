@@ -1,0 +1,8 @@
+/node_modules/
+/projects/
+/artifacts/
+/.work/
+.olauth
+.env
+.env.*
+*.log
