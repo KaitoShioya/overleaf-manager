@@ -7,7 +7,7 @@ metadata:
   source: https://github.com/aloth/olcli/blob/v1.4.0/SKILL.md
   upstream-version: "1.3"
   cli: olcli
-  install: npm.cmd ci --ignore-scripts
+  install: apm run olcli-install
 ---
 
 # Overleaf 原稿の管理
@@ -17,7 +17,7 @@ metadata:
 ## 対象の特定
 
 - オンライン操作では `node ol.mjs list` で名前と ID を照合し、プロジェクト URL 末尾の 24 桁の英数字（16 進数）を `$id` に設定する。同名候補があれば ID で区別する。直前に使ったプロジェクトの自動選択に頼らない。
-- npm 依存が未導入なら `npm.cmd ci --ignore-scripts`。認証切れなら `npm.cmd run ol -- auth --browser` で本人のログインを待つ。Cookie をチャットや引数に貼らない。
+- ローカルの CLI とライブラリは `apm run olcli-check` で確認し、依存が未導入なら `apm run olcli-install` で復元する。認証切れなら `npm.cmd run ol -- auth --browser` で本人のログインを待つ。Cookie をチャットや引数に貼らない。
 - ローカルの履歴参照、バックアップ、復元にログインは不要。各操作の終了コードを確認し、失敗したまま後続の書き込みへ進まない。
 
 ## 取り込みと編集

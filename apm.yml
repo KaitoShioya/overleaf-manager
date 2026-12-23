@@ -4,3 +4,7 @@ description: Project instructions and Git-backed Overleaf workflows for Codex
 targets:
   - codex
 includes: auto
+scripts:
+  setup: apm install --frozen && apm compile && apm run olcli-install
+  olcli-install: npm.cmd ci --engine-strict --ignore-scripts --no-audit --no-fund && apm run olcli-check
+  olcli-check: npm.cmd ls --depth=0 && npm.cmd run --silent ol -- --version && node ol.mjs --help

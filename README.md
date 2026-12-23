@@ -2,6 +2,24 @@
 
 このディレクトリから [olcli](https://github.com/aloth/olcli) 1.4.0 で www.overleaf.com に接続します。Windows PowerShell と Node.js 22 以上、Git を使います。初回インストールと認証が済んでいれば、通常は一覧取得から始めます。
 
+## APM でセットアップ
+
+Node.js 22 以上、npm、Git、[Agent Package Manager](https://microsoft.github.io/apm/) が使える PowerShell で、プロジェクトのルートから実行します。
+
+```powershell
+apm run setup
+```
+
+このコマンドは `apm install --frozen` でスキルを展開し、`apm compile` で AGENTS.md を生成してから、olcli 本体と管理ツールの依存を導入、検証します。Overleaf の認証や同期は行いません。
+
+| 操作 | コマンド |
+|---|---|
+| 現在の依存、olcli のバージョン、管理ツールの起動を確認 | `apm run olcli-check` |
+| olcli と Node.js 依存のみを再導入して確認 | `apm run olcli-install` |
+| スキルと AGENTS.md のみを更新 | `apm install` → `apm compile` |
+
+実行手順は `apm.yml` の `scripts` で管理します。スキルの配布は `apm.lock.yaml`、npm パッケージの固定は `package.json` と `package-lock.json` が担当します。`setup` と `olcli-install` は内部で `npm.cmd ci` を使い、このフォルダの `node_modules` を作り直します。導入済みの環境で確認するだけなら `olcli-check` を使います。
+
 ## Codex と APM
 
 このプロジェクトで原稿を扱うときは `$overleaf` を使えます。たとえば「`$overleaf` で対象の原稿を取り込み、クラウドに反映する前に差分を見せて」と依頼できます。
@@ -84,12 +102,16 @@ node ol.mjs recover $id 'artifacts/ID-日時.bundle'
 
 backup はコミット済みのブランチとタグを Git バンドルに保存し、検査します。recover は main と cloud を復旧し、クラウドへは書き込みません。他のブランチやタグは必要に応じてバンドルから git fetch できます。復旧後はまず pull して現状を確認します。原稿を含むバンドルは非公開で管理してください。このフォルダの外にも保管すれば端末やフォルダの喪失に備えられます。OneDrive 同期中は複数の端末で同じ Git を同時操作しないでください。
 
-## olcli と再セットアップ
+## Overleaf へのログインと動作確認
 
 ```powershell
-npm.cmd ci --ignore-scripts
 npm.cmd run ol -- auth --browser
 node ol.mjs list
+```
+
+以降は必要な操作を選んで実行します。`$id` は一覧にある対象の ID です。
+
+```powershell
 npm.cmd run ol -- --help
 npm.cmd run ol -- comments list $id
 New-Item -ItemType Directory -Force artifacts
