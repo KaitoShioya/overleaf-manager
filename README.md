@@ -2,6 +2,28 @@
 
 このディレクトリから [olcli](https://github.com/aloth/olcli) 1.4.0 で www.overleaf.com に接続します。Windows PowerShell と Node.js 22 以上、Git を使います。初回インストールと認証が済んでいれば、通常は一覧取得から始めます。
 
+## Codex と APM
+
+このプロジェクトで原稿を扱うときは `$overleaf` を使えます。たとえば「`$overleaf` で対象の原稿を取り込み、クラウドに反映する前に差分を見せて」と依頼できます。
+
+[Agent Package Manager](https://microsoft.github.io/apm/) の対象はこのリポジトリの Codex です。設定は `apm.yml`、展開記録は `apm.lock.yaml` にあります。常時適用するルールと個別作業の手順は下表の原本で変更します。
+
+| 原本 | 生成先 | 更新コマンド |
+|---|---|---|
+| [.apm/instructions/workspace.instructions.md](.apm/instructions/workspace.instructions.md) | `AGENTS.md` | `apm compile` |
+| [.apm/skills/overleaf/SKILL.md](.apm/skills/overleaf/SKILL.md) | `.agents/skills/overleaf/` | `apm install` |
+
+スキルは [aloth/olcli v1.4.0 の SKILL.md](https://github.com/aloth/olcli/blob/v1.4.0/SKILL.md) をもとに、PowerShell とこのリポジトリの Git 同期・復元手順に合わせたローカル版です。上流の更新は olcli のバージョン変更時に差分を確認して取り込みます。
+
+APM 0.40.2 で動作を確認しました。再展開する場合はルートで次の順に実行します。
+
+```powershell
+apm install
+apm compile
+```
+
+生成先のファイルも管理用 Git に含めます。原本を変更したら生成結果とロックファイルの差分も確認し、一緒にコミットしてください。スキルが現在のセッションに表示されない場合は、このディレクトリで新しい Codex セッションを開いてください。
+
 ## 原稿を開く
 
 ```powershell

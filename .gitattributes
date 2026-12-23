@@ -1,0 +1,6 @@
+# Keep APM source and deployment hashes consistent across Windows and Linux.
+/.apm/** text eol=lf
+/.agents/skills/** text eol=lf
+/AGENTS.md text eol=lf
+/apm.yml text eol=lf
+/apm.lock.yaml text eol=lf

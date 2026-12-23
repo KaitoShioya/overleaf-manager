@@ -1,0 +1,40 @@
+lockfile_version: '4'
+apm_version: 0.40.2
+manifest_targets:
+- codex
+dependencies: []
+deployments:
+- kind: project-relative
+  target: codex
+  value: .agents/skills/overleaf
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/overleaf/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:6e4b613ab5e69e11d015591ae24eb8c4358df1afc32645f1eb9db251951c9780
+- kind: project-relative
+  target: codex
+  value: .agents/skills/overleaf/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:c393e1a2e46d3b28bfe66946b881fad320df2a1311a12f400c78c1229c053941
+local_deployed_files:
+- .agents/skills/overleaf
+- .agents/skills/overleaf/LICENSE
+- .agents/skills/overleaf/SKILL.md
+local_deployed_file_hashes:
+  .agents/skills/overleaf/LICENSE: sha256:6e4b613ab5e69e11d015591ae24eb8c4358df1afc32645f1eb9db251951c9780
+  .agents/skills/overleaf/SKILL.md: sha256:c393e1a2e46d3b28bfe66946b881fad320df2a1311a12f400c78c1229c053941

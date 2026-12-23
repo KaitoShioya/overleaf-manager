@@ -1,0 +1,6 @@
+name: overleaf-manager
+version: 1.0.0
+description: Project instructions and Git-backed Overleaf workflows for Codex
+targets:
+  - codex
+includes: auto

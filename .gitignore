@@ -6,3 +6,6 @@
 .env
 .env.*
 *.log
+
+# APM dependencies
+apm_modules/
