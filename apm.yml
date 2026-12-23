@@ -7,6 +7,8 @@ targets:
   - gemini
 includes: auto
 scripts:
+  preview: node review.mjs preview
+  diff: node review.mjs diff
   login: npm.cmd run ol -- auth --browser
   setup: apm run agents && apm run olcli-install
   # Compile first so Claude imports AGENTS.md and needs no duplicate rule.

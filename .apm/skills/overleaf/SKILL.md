@@ -37,6 +37,12 @@ metadata:
 - `git -C projects/$id log --oneline --graph --all` から復元元を選び、ハッシュを `$rev` とする。`node ol.mjs restore $id $rev` で差分を確認する。復元する場合は backup 後に `node ol.mjs restore $id $rev --apply`。履歴を残して原稿全体を新しいローカルコミットに戻す。クラウドへの反映は別途、上記の手順で行う。
 - 作業フォルダが失われた場合は、対象 ID の信頼できるバンドルのパスを `$bundle` に設定し、`node ol.mjs recover $id $bundle` で main と cloud を復旧する。既存の作業フォルダを消さない。Git の保存対象は取得時点のファイルであり、コメント、権限、Overleaf 側の過去の編集履歴は含まない。
 
+## ローカルでの PDF レビュー
+
+共有前の確認は `apm run preview`（保存済みの作業内容）または `apm run diff`（最後に同期した cloud との本文差分）。複数原稿は番号で選ぶ。非対話実行は `node review.mjs diff --project $id --viewer none`。preview も同様。ルート文書を明示するには `--root main.tex` を付ける。信頼できる原稿を TeX Live でコンパイルする。原稿と Overleaf は変更しない。
+
+出力は `artifacts/<ID>/preview.pdf` と `diff.pdf`。既定は Chrome。図版・参考文献などは Git の差分も確認する。ビルド失敗時は以前の PDF が残り得るため、最新として扱わない。
+
 ## コメント・履歴・コンパイル
 
 必要なコマンドだけを使う。クラウドでのコンパイルにはローカルの未送信変更は含まれない。コンパイルのためだけに未依頼の変更を送信しない。出力は原稿の外に置き、既存の成果物が必要なら別名を使う。

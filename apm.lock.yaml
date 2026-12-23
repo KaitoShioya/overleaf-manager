@@ -32,7 +32,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:d000d6f6e90043b1062c91467417e6264884a0ddfd559d986c1a8e717fcba058
+  content_hash: sha256:350422817361e534fb6f8d00bc2184929052af3f657f802458ac6896c56d92a8
 - kind: project-relative
   target: codex
   value: .agents/skills/overleaf
@@ -59,7 +59,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:d000d6f6e90043b1062c91467417e6264884a0ddfd559d986c1a8e717fcba058
+  content_hash: sha256:350422817361e534fb6f8d00bc2184929052af3f657f802458ac6896c56d92a8
 local_deployed_files:
 - .agents/skills/overleaf
 - .agents/skills/overleaf/LICENSE
@@ -69,6 +69,6 @@ local_deployed_files:
 - .claude/skills/overleaf/SKILL.md
 local_deployed_file_hashes:
   .agents/skills/overleaf/LICENSE: sha256:6e4b613ab5e69e11d015591ae24eb8c4358df1afc32645f1eb9db251951c9780
-  .agents/skills/overleaf/SKILL.md: sha256:d000d6f6e90043b1062c91467417e6264884a0ddfd559d986c1a8e717fcba058
+  .agents/skills/overleaf/SKILL.md: sha256:350422817361e534fb6f8d00bc2184929052af3f657f802458ac6896c56d92a8
   .claude/skills/overleaf/LICENSE: sha256:6e4b613ab5e69e11d015591ae24eb8c4358df1afc32645f1eb9db251951c9780
-  .claude/skills/overleaf/SKILL.md: sha256:d000d6f6e90043b1062c91467417e6264884a0ddfd559d986c1a8e717fcba058
+  .claude/skills/overleaf/SKILL.md: sha256:350422817361e534fb6f8d00bc2184929052af3f657f802458ac6896c56d92a8

@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import AdmZip from 'adm-zip';
 import { isEditableTextBuffer } from '@aloth/olcli';
@@ -196,5 +196,26 @@ export function project(root, id) {
     return 'Verified ' + head + '\n' + diff;
   }
 
-  return { dir, pull, push, restore, backup, recover };
+  // Read the saved draft, including new files, without touching the real index.
+  function reviewFiles(compare) {
+    open();
+    if (git('ls-files','--unmerged')) fail('Resolve merge conflicts before building the PDF');
+    const current = new Map();
+    const paths = raw(['ls-files','-z','--cached','--others','--exclude-standard']).toString();
+    for (const path of paths.split('\0').filter(Boolean)) {
+      checkPath(path);
+      let file = dir;
+      for (const part of path.split('/')) {
+        file = join(file, part);
+        if (lstatSync(file, { throwIfNoEntry: false })?.isSymbolicLink()) fail('Unsupported link: ' + path);
+      }
+      if (existsSync(file) && lstatSync(file).isFile()) current.set(path, readFileSync(file));
+    }
+    if (!compare) return { current };
+    const base = rev(cloud);
+    const before = unpack(raw(['archive','--format=zip',base]));
+    return { current, before, base };
+  }
+
+  return { dir, pull, push, restore, backup, recover, reviewFiles };
 }
