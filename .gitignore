@@ -7,5 +7,14 @@
 .env.*
 *.log
 
-# APM dependencies
+# APM local state and generated AI agent files
 apm_modules/
+/.apm-local/
+/.agent/
+/.agents/
+/.claude/
+/.codex/
+/.gemini/
+/AGENTS.md
+/CLAUDE.md
+/GEMINI.md

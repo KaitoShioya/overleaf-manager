@@ -8,6 +8,8 @@ targets:
 includes: auto
 scripts:
   login: npm.cmd run ol -- auth --browser
-  setup: apm install --frozen && apm compile && apm run olcli-install
+  setup: apm run agents && apm run olcli-install
+  # Compile first so Claude imports AGENTS.md and needs no duplicate rule.
+  agents: apm compile && apm install --frozen
   olcli-install: npm.cmd ci --engine-strict --ignore-scripts --no-audit --no-fund && apm run olcli-check
   olcli-check: npm.cmd ls --depth=0 && npm.cmd run --silent ol -- --version && node ol.mjs --help

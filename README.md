@@ -8,7 +8,7 @@ AI Agent と一緒に Overleaf の論文を執筆するためのツールです�
 
 ## 構成
 
-管理用 Git に含まれる主なファイルです。論文の原稿とバックアップは別に管理します。
+AI Agent の設定は、原本と APM の設定・ロックファイルを Git で管理します。各ツール用の生成物、論文の原稿、バックアップはこのリポジトリに含めません。
 
 ```text
 overleaf-manager/
@@ -17,19 +17,16 @@ overleaf-manager/
 │   │   └── workspace.instructions.md   # 共通ルールの原本
 │   └── skills/
 │       └── overleaf/
-│           └── SKILL.md                # 執筆・同期手順の原本
-├── .agents/
-│   └── skills/
-│       └── overleaf/                   # Gemini CLI などが使うスキル
-├── .claude/
-│   └── skills/
-│       └── overleaf/                   # Claude Code 用スキル
-├── AGENTS.md                           # AI Agent 共通の指示
-├── CLAUDE.md                           # Claude Code 用の指示
-├── GEMINI.md                           # Gemini CLI 用の指示
-├── apm.yml                             # 環境構築とログイン
+│           ├── SKILL.md                # 執筆・同期手順の原本
+│           └── LICENSE
+├── apm.yml                             # 対応ツールと実行コマンド
+├── apm.lock.yaml                       # スキルの展開先と検証情報
+├── package.json                        # olcli などの依存関係
+├── package-lock.json
 ├── ol.mjs                              # Overleaf 操作
-└── repository.mjs                      # Git 管理と同期
+├── repository.mjs                      # Git 管理と同期
+└── test/
+    └── sync.test.mjs                   # 同期・復元テスト
 ```
 
 ## 環境構築
@@ -41,7 +38,9 @@ apm run setup
 apm run login
 ```
 
-`setup` で [olcli](https://github.com/aloth/olcli) と各 AI Agent 用の設定・スキルを導入します。`login` で開いたブラウザから Overleaf にログインしてください。
+`setup` で [olcli](https://github.com/aloth/olcli) を導入し、各 AI Agent 用の指示とスキルを生成します。`login` で開いたブラウザから Overleaf にログインしてください。
+
+指示とスキルだけを再生成する場合は `apm run agents` を実行します。
 
 ## 利用方法
 
