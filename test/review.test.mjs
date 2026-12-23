@@ -44,8 +44,10 @@ test('browser selection and local file URLs work with spaces, # and Japanese pat
   const path = join(tmpdir(), '日本語 #1.pdf');
   const [app, args] = viewerCommand('chrome', path, env, () => true);
   assert.ok(app.endsWith('chrome.exe'));
-  assert.deepEqual(args, [pathToFileURL(path).href]);
-  assert.ok(viewerCommand('edge', path, env, () => true)[0].endsWith('msedge.exe'));
+  assert.deepEqual(args, ['--guest', pathToFileURL(path).href]);
+  const [edge, edgeArgs] = viewerCommand('edge', path, env, () => true);
+  assert.ok(edge.endsWith('msedge.exe'));
+  assert.deepEqual(edgeArgs, [pathToFileURL(path).href]);
   assert.match(viewerCommand('default', path, env)[0], /powershell.exe$/);
   assert.equal(viewerCommand('none', path), null);
   assert.throws(() => viewerCommand('chrome', path, env, () => false), /--viewer default/);

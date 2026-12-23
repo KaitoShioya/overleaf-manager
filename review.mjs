@@ -134,10 +134,13 @@ export function viewerCommand(viewer, file, env = process.env, exists = existsSy
   const path = [env.ProgramFiles, env['ProgramFiles(x86)'], env.LOCALAPPDATA]
     .filter(Boolean).map(dir => join(dir, browser)).find(exists);
   if (!path) throw new Error(viewer + ' が見つかりません。--viewer default で既定のアプリを使えます。');
-  return [path, [pathToFileURL(file).href]];
+  // The regular Chrome profile may hand PDF URLs to Acrobat. Guest mode
+  // uses Chrome's built-in viewer without changing the user's settings.
+  const url = pathToFileURL(file).href;
+  return [path, viewer === 'chrome' ? ['--guest', url] : [url]];
 }
 
-async function openPdf(viewer, file) {
+export async function openPdf(viewer, file) {
   const command = viewerCommand(viewer, file);
   if (!command) return;
   const [program, args] = command;
