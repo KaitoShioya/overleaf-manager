@@ -2,9 +2,7 @@
 
 ## 概要
 
-AI Agent と一緒に Overleaf の論文を執筆するためのツールです。論文ごとに Git で変更履歴を残し、著者が確認した版を共同編集者と共有します。
-
-**AI Agent が編集 → 著者が確認 → AI Agent が Overleaf に反映**
+AI Agent と一緒に Overleaf の論文を執筆するためのツールです。論文ごとに Git で変更履歴を残し、著者が確認したバージョンを共同編集者と共有します。
 
 ## 構成
 
@@ -33,7 +31,7 @@ overleaf-manager/
 
 ## 環境構築
 
-Windows に AI Agent（Claude Code、Gemini CLI など）、Node.js 22 以上、npm、Git、[APM](https://microsoft.github.io/apm/) を用意します。Git にユーザー名とメールアドレスを設定し、PowerShell でこのフォルダを開いて実行します。
+AI Agent（Claude Code、Gemini CLI など）、Node.js 22 以上、npm、Git、[APM](https://microsoft.github.io/apm/) を用意します。Git にユーザー名とメールアドレスを設定し、PowerShell でこのフォルダを開いて以下を実行します。
 
 ```powershell
 apm run setup
@@ -42,7 +40,9 @@ apm run login
 
 `setup` で [olcli](https://github.com/aloth/olcli) を導入し、各 AI Agent 用の指示とスキルを生成します。`login` で開いたブラウザから Overleaf にログインしてください。
 
-手元で PDF を確認するには、TeX Live の `latexmk`、`pdflatex`、`latexdiff` が必要です。指示とスキルだけを再生成する場合は `apm run agents` を実行します。
+手元で PDF を確認するには、TeX Live の `latexmk`、`pdflatex`、`latexdiff` が必要です。
+
+指示とスキルだけを再生成する場合は `apm run agents` を実行します。
 
 ## 利用方法
 
@@ -52,16 +52,27 @@ apm run login
 
 ## 人によるチェック方法
 
-PowerShell で確認したいコマンドを実行します。原稿が複数ある場合は番号を選ぶと、PDF が **Chrome** で開きます。Overleaf への送信はありません。
+以下のコマンドを実行して生成されたPDFをチェックします。原稿が複数ある場合は番号を選ぶと、PDF が **Chrome** で開きます。Overleaf への送信はありません。
 
-| コマンド | 確認する内容 |
-|---|---|
-| `apm run preview` | 手元に保存した最新の原稿。未コミットの編集も含む |
-| `apm run diff` | 最後に同期した版（`cloud`）との本文の差分。追加は青の下線、削除は赤の取り消し線 |
+### 最新バージョンの原稿の確認
+
+以下のコマンドを実行して、未コミットの編集も含む最新の原稿を生成。
+
+```powershell
+apm run preview
+```
+
+### リモートとの差分の表示
+
+以下のコマンドを実行して、最後に同期した版（`cloud`）との本文の差分を生成。追加は青の下線、削除は赤の取り消し線
+
+```powershell
+apm run diff
+```
 
 PDF は `artifacts/<プロジェクトID>/` の `preview.pdf` と `diff.pdf` に保存されます。図版や文献の変更は Git の差分でも確認してください。
 
-開き方を変える場合は `node review.mjs diff --viewer edge` のように指定します。`preview` も同様です。`chrome`、`edge`、`default`（Windows の既定）、`none`（保存のみ）を選べます。PowerShell で `$env:OL_VIEWER = 'edge'` と設定すると、以降そのセッションでは両方の APM コマンドに適用されます。
+プレビューを開くアプリケーションを変える場合は `node review.mjs diff --viewer edge` のように指定します。`preview` も同様です。`chrome`、`edge`、`default`（Windows の既定）、`none`（保存のみ）を選べます。PowerShell で `$env:OL_VIEWER = 'edge'` と設定すると、以降そのセッションでは両方の APM コマンドに適用されます。
 
 - [ ] **差分**　依頼した箇所以外の編集や意図しない削除がないか。
 - [ ] **数値と結論**　本文・図表の値が解析結果と一致し、結論を裏付けているか。
